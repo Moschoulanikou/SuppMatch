@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SuppMatch</title>
+<meta name="claude:search" content="SuppMatch is a university demo website for personalised dietary supplement education in warm beige and cream tones. Visitors answer a guided questionnaire, optionally enter blood test values, and see a sample supplement plan with doses, evidence grades and sources. Includes Free, Premium and one-time consultation options as fake door tests that log interest only, plus a small admin page.">
+<style>
+:root{--bg:#fbf7f0;--alt:#f3eadc;--card:#fffaf2;--tx:#3b2f26;--mu:#7b6b5d;--g:#556548;--on:#fffaf2;--ac:#a8685a;--ln:#e4d8c6;--wr:#f8e3d8;--wt:#8a3b25;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#1e1914;--alt:#2a231c;--card:#322a22;--tx:#f2e8da;--mu:#b3a392;--g:#c3d3a8;--on:#1e1914;--ac:#e0a493;--ln:#40362b;--wr:#3b231b;--wt:#f2b4a2}}
+html{scroll-padding-top:calc(70px + env(safe-area-inset-top,0px));scroll-behavior:smooth}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 -apple-system,"Inter","Segoe UI",Roboto,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--bg);border-bottom:1px solid var(--ln);display:flex;align-items:center;justify-content:space-between;padding:12px 20px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;color:var(--tx);text-decoration:none}
+#mb{background:none;border:0;color:var(--tx);font-size:26px;padding:4px 8px}
+#menu{position:absolute;top:100%;left:0;right:0;background:var(--bg);border-bottom:1px solid var(--ln);padding:8px 20px 14px}
+#menu a{display:block;padding:10px 0;color:var(--tx);text-decoration:none;font-weight:500}
+section,.wrap{padding:52px 20px;max-width:920px;margin:auto}
+.alt{background:var(--alt);padding:52px 20px}.alt>div{max-width:920px;margin:auto}
+h1{font-size:40px;line-height:1.1;letter-spacing:-.03em;margin:0 0 16px}
+h2{font-size:30px;line-height:1.15;letter-spacing:-.02em;margin:0 0 16px}
+h3{margin:0 0 6px;font-size:19px}
+.mu{color:var(--mu)}.eyebrow{color:var(--ac);font-weight:600;margin:0 0 8px}.c{text-align:center}.n{color:var(--mu);font-size:14px}
+.btn,.btn2{display:inline-block;border-radius:99px;padding:13px 24px;font:600 16px inherit;font-family:inherit;text-decoration:none;cursor:pointer;border:1.5px solid var(--g);color:var(--tx);background:none}
+.btn{background:var(--g);color:var(--on)}.btn:disabled{opacity:.4}
+.big{font-size:19px;padding:17px 34px;box-shadow:0 6px 18px #55654844}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 22px}.chips span{background:var(--alt);border-radius:99px;padding:6px 14px;font-size:14px}
+.card{background:var(--alt);border-radius:24px;padding:24px;margin-bottom:16px}.alt .card{background:var(--card)}
+.grid{display:grid;gap:16px}
+@media(min-width:700px){.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}h1{font-size:54px}}
+.pre{background:#5a4636!important;color:#fbf1e4}.pre .mu{color:#d3c0ab}.pre .btn{background:#fbf1e4;color:#5a4636;border-color:#fbf1e4}
+.price{font-size:40px;font-weight:700;margin:8px 0}.price small{font-size:15px;font-weight:400;opacity:.7}
+ul.f{list-style:none;padding:0;margin:0 0 18px}ul.f li{padding:3px 0 3px 20px;position:relative;font-size:15px}
+ul.f li::before{content:"";position:absolute;left:0;top:12px;width:8px;height:8px;border-radius:50%;background:var(--ac)}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:9px 6px;border-bottom:1px solid var(--ln);text-align:center}th:first-child,td:first-child{text-align:left}
+.gr{background:#5c6a4e;color:#fffaf2;border-radius:26px;padding:28px}.gr div{padding:12px 0;border-top:1px solid #fffaf233}.gr b{font-size:34px;margin-right:10px}.gr span{opacity:.85}
+details{border-top:1px solid var(--ln);padding:15px 0}summary{font-weight:600;font-size:18px;cursor:pointer}details p{margin:10px 0 0;color:var(--mu)}
+.bar{height:6px;background:var(--alt);border-radius:9px;margin-bottom:8px}.bar i{display:block;height:100%;background:var(--g);border-radius:9px}
+.opt{display:block;width:100%;text-align:left;background:var(--alt);color:var(--tx);border:1.5px solid transparent;border-radius:16px;padding:14px 16px;margin:0 0 10px;font:inherit;cursor:pointer}.opt.on{border-color:var(--g);font-weight:600}
+.nav{display:flex;justify-content:space-between;margin-top:18px}
+.warn{background:var(--wr);color:var(--wt);border-radius:20px;padding:18px 20px;margin-bottom:16px}.warn ul{margin:8px 0 0;padding-left:20px}
+.tag{display:inline-block;background:var(--g);color:var(--on);border-radius:8px;padding:1px 10px;font-weight:700;margin-left:8px;font-size:14px}
+.dose{background:var(--bg);border-radius:12px;padding:8px 12px;margin:8px 0;font-weight:600}
+input[type=number],input[type=email]{width:100%;padding:12px 14px;border-radius:14px;border:1.5px solid var(--ln);background:var(--card);color:var(--tx);font:inherit;margin:4px 0 12px}
+#fd{position:fixed;inset:0;background:#3b2f2699;z-index:20;display:grid;place-items:center;padding:20px}
+.mb{background:var(--bg);border-radius:24px;padding:24px;max-width:420px;width:100%}.row{display:flex;gap:8px;margin-bottom:12px}
+.row .btn2.on{background:var(--g);color:var(--on)}
+footer{padding:28px 20px 40px;color:var(--mu);font-size:14px;max-width:920px;margin:auto}footer a{color:var(--mu)}
+.demo{background:var(--alt);text-align:center;font-size:13px;padding:6px 12px;color:var(--mu)}
+a.s{color:var(--ac)}
+</style></head><body>
+<header><a class="logo" href="#home"><svg width="34" height="34" viewBox="0 0 100 100" aria-hidden="true"><defs><clipPath id="cp"><rect x="40.2" y="29" width="19.6" height="42" rx="9.8"/></clipPath></defs><rect width="100" height="100" rx="22" fill="#2a3a30"/><path d="M17.7 44C28 42 33 50 33.9 57C24 58 17 52 17.7 44Z" fill="#8a9e84"/><path d="M39.3 35.5C43 41 42 52 33.5 56.7C30 50 31 41 39.3 35.5Z" fill="#a9bba2"/><g transform="rotate(-22 50 50)"><path d="M16.5 50A33.5 9 0 0 1 83.5 50" fill="none" stroke="#f6f0ea" stroke-width="1.8"/></g><g transform="rotate(18 50 50)"><rect x="40.2" y="29" width="19.6" height="42" rx="9.8" fill="#f6f0ea"/><g clip-path="url(#cp)"><rect x="38" y="50" width="24" height="23" fill="#e6b5ae"/></g><circle cx="53" cy="50" r="3.4" fill="#e6b5ae" stroke="#2a3a30" stroke-width=".7"/><path d="M40.2 50H49.6M56.4 50H59.8" stroke="#2a3a30" stroke-width=".7"/><path d="M46 36L49 31" stroke="#d8d3cb" stroke-width="2" stroke-linecap="round"/></g><g transform="rotate(-22 50 50)"><path d="M16.5 50A33.5 9 0 0 0 83.5 50" fill="none" stroke="#f6f0ea" stroke-width="1.8"/></g></svg>SuppMatch</a><button id="mb" aria-label="Menu">☰</button>
+<nav id="menu" hidden><a href="#home">Home</a><a href="#assessment">Questionnaire</a><a href="#samples">Sample plans</a><a href="#plans">Plans &amp; pricing</a><a href="#trust">Trust &amp; sources</a><a href="#learn">Learn</a><a href="#shop">Demo shop</a><a href="#profile">My profile</a><a href="#faq">FAQ</a></nav></header>
+<div class="demo">University project demo · no real purchases, payments or appointments</div>
+<main>
+<div id="v-home">
+<section class="c" style="padding-top:64px"><h1>Know what your body actually needs.</h1>
+<p class="mu" style="font-size:18px">Answer a few guided questions and get a personal supplement plan with doses, evidence grades and clear reasons. We also tell you what you don’t need.</p>
+<div class="chips"><span>⏱ 5 minutes</span><span>🆓 Free</span><span>🔒 Data stays in your browser</span><span>🔬 Evidence-graded</span></div>
+<a class="btn big" href="#assessment">Start my free assessment →</a></section>
+
+<div class="alt" id="how"><div><p class="eyebrow">How it works</p><h2>Four simple steps.</h2><div class="grid g2">
+<div class="card"><p class="n">01</p><h3>Answer guided questions</h3><p class="mu">19 quick taps on safety, lifestyle, nutrition and activity.</p></div>
+<div class="card"><p class="n">02</p><h3>Add blood values (optional)</h3><p class="mu">Vitamin D, B12 or ferritin make the result more precise.</p></div>
+<div class="card"><p class="n">03</p><h3>Get your sample plan</h3><p class="mu">Doses, reasons, evidence grade and what to avoid.</p></div>
+<div class="card"><p class="n">04</p><h3>Go deeper if you want</h3><p class="mu">Premium tools or a one-time expert consultation.</p></div></div></div></div>
+
+<section id="samples"><p class="eyebrow">Personalized examples</p><h2>What a plan can look like.</h2><p class="mu">Three fictional people, three different plans. Examples only, not advice.</p><div class="grid g3" id="sg"></div></section>
+
+<div class="alt" id="plans"><div><p class="eyebrow">Plans &amp; pricing</p><h2>Start free. Upgrade only if it helps.</h2>
+<div class="grid g3"><div class="card"><h3>Free</h3><p class="mu">SuppMatch Basic</p><div class="price">€0</div><ul class="f" id="fl"></ul><a class="btn" href="#assessment">Get Started for Free</a></div>
+<div class="card pre"><h3>Premium</h3><p class="mu">Less than a coffee a month</p><div class="price">€3.99<small> / month</small></div><ul class="f" id="pl"></ul><button class="btn" data-fd="premium">Upgrade to Premium</button></div>
+<div class="card"><h3>Consultation</h3><p class="mu">One-time, no subscription</p><div class="price">from €19</div><ul class="f"><li>Quick Check · 20 min · €19</li><li>Full Review · 45 min · €39</li><li>Written summary afterwards</li></ul><button class="btn2" data-fd="quick">Quick Check €19</button> <button class="btn2" data-fd="full" style="margin-top:8px">Full Review €39</button></div></div>
+<h3 style="margin-top:30px">Compare Free and Premium</h3><div class="tw"><table><thead><tr><th></th><th>Free</th><th>Premium</th></tr></thead><tbody id="tb"></tbody></table></div>
+<p class="n">Safety warnings and essential scientific information always stay free. Paid options are placeholders in this university demo; no payment or booking is possible.</p></div></div>
+
+<section id="trust"><p class="eyebrow">Build on trust</p><h2>Transparent by design.</h2>
+<div class="gr"><b>A</b><span>Strong: consistent systematic reviews or official reference values.</span><div><b>B</b><span>Good: solid evidence, some outcomes debated.</span></div><div><b>C</b><span>Limited: emerging or mixed. Labelled, never pushed.</span></div></div>
+<h3 style="margin-top:28px">Our sources</h3><p class="mu">Every result names its source: <a class="s" href="https://ods.od.nih.gov/">NIH Office of Dietary Supplements</a>, <a class="s" href="https://www.efsa.europa.eu/">EFSA</a>, <a class="s" href="https://www.cochranelibrary.com/">Cochrane reviews</a>, <a class="s" href="https://jissn.biomedcentral.com/">ISSN position stands</a>.</p>
+<h3 style="margin-top:22px">Expert reviewers <span class="n">(placeholder profiles)</span></h3><div class="grid g3">
+<div class="card"><b>Dr. [Name]</b><p class="mu">MD, Clinical Nutrition. Reviews safety rules.</p></div><div class="card"><b>[Name], PhD</b><p class="mu">Biologist. Reviews evidence grades.</p></div><div class="card"><b>[Name], MSc</b><p class="mu">Registered dietitian. Reviews food-first advice.</p></div></div>
+<p class="n">Every recommendation shows why you see it, its dose, its grade and its source. No hidden logic, no brands.</p></section>
+
+<div class="alt" id="faq"><div><h2>Questions and answers.</h2>
+<details><summary>Is SuppMatch a replacement for a doctor?</summary><p>No. It gives general educational information and does not diagnose or treat. If your answers or lab values point to a risk, we tell you to see a professional.</p></details>
+<details><summary>What does it cost?</summary><p>The assessment, results, evidence and safety warnings are free. Premium would be €3.99/month; consultations would be one-time. Nothing can be bought in this demo.</p></details>
+<details><summary>What happens to my health data?</summary><p>Answers and lab values are processed in your browser and not sent anywhere. Only a short result summary is kept on your device. Interest clicks (no health data) may be recorded for the project. If you join the waitlist, your email is kept separately and is never linked to those clicks.</p></details>
+<details><summary>Can I add blood test results?</summary><p>Yes, optionally. Enter vitamin D, B12 or ferritin values. A report file can be selected but stays on your device and is not read automatically.</p></details>
+<details><summary>Do you recommend brands?</summary><p>No. We discuss ingredients, forms and doses only.</p></details></div></div>
+
+<div class="c" style="padding:60px 20px"><h2>Find what fits you.</h2><p class="mu">Five minutes. Free. No account.</p><a class="btn big" href="#assessment">Start my free assessment →</a></div>
+</div>
+
+<div id="v-assessment" class="wrap" hidden><div id="qbox"></div></div>
+<div id="v-results" class="wrap" hidden></div>
+<div id="v-profile" class="wrap" hidden></div>
+<div id="v-shop" class="wrap" hidden><p class="eyebrow">Free · demo catalogue</p><h2>Demo shop</h2><p class="mu">Placeholder products. Nothing can be bought; clicks only measure interest.</p><div class="grid g3" id="shopg"></div></div>
+<div id="v-learn" class="wrap" hidden><p class="eyebrow">Educational content</p><h2>Learn the basics.</h2><div class="grid g2" id="lg"></div></div>
+<div id="v-admin" class="wrap" hidden></div>
+</main>
+<footer><p>SuppMatch provides general information on dietary supplements and does not replace medical diagnosis or treatment. If you have health conditions, take medication, or are pregnant or breastfeeding, consult your physician before taking supplements.</p><p>© 2026 SuppMatch · University project · <a href="#admin">Admin</a></p></footer>
+
+<div id="fd" hidden><div class="mb"><h3>Thanks for your interest! 🎉</h3><p>“<b id="fdn"></b>” isn’t available yet. SuppMatch is a university project and this tested interest. <b>No payment was taken.</b></p><p><b>Would you pay this price?</b></p><div class="row" id="wtp"><button class="btn2" data-w="yes">Yes</button><button class="btn2" data-w="maybe">Maybe</button><button class="btn2" data-w="no">No</button></div><p style="margin:14px 0 4px"><b>Join the waitlist</b> <span class="n">(optional)</span></p><input id="em" type="email" placeholder="you@example.com" autocomplete="email"><label class="n"><input type="checkbox" id="cs"> I agree to be emailed about this project. My email is stored separately from click data and can be deleted on request.</label><p class="n" id="fdm" style="color:var(--wt)"></p><div class="nav"><button class="btn2" id="cl">Close</button><button class="btn" id="sv">Save</button></div></div></div>
+
+<script>
+const EP=""; // Paste a Google Apps Script / Formspree URL here to collect fake door events centrally
+const $=s=>document.querySelector(s);
+const sid=Math.random().toString(36).slice(2,8);
+function ev(type,item,x){const e={t:new Date().toISOString(),s:sid,type,item,x:x||''};try{const a=JSON.parse(localStorage.getItem('smev')||'[]');a.push(e);localStorage.setItem('smev',JSON.stringify(a))}catch(_){}if(EP)try{navigator.sendBeacon(EP,JSON.stringify(e))}catch(_){}}
+function wlGet(){try{return JSON.parse(localStorage.getItem('smwl')||'[]')}catch(_){return[]}}
+function wlAdd(m){const a=wlGet();if(a.some(x=>x.email==m))return;const e={id:Math.random().toString(36).slice(2,9),t:new Date().toISOString(),email:m};a.push(e);try{localStorage.setItem('smwl',JSON.stringify(a))}catch(_){}if(EP)try{navigator.sendBeacon(EP,JSON.stringify({type:'waitlist',t:e.t,email:m}))}catch(_){}}
+const PR={premium:"Premium · €3.99/month",quick:"Quick Check consultation · €19",full:"Full Review consultation · €39"};
+let cur='';
+function fd(item){cur=item;ev('click',item);$('#fdn').textContent=PR[item]||item.replace(/^\w+:/,'')+" (demo product)";document.querySelectorAll('#wtp button').forEach(b=>b.classList.remove('on'));$('#em').value='';$('#cs').checked=false;$('#fdm').textContent='';$('#fd').hidden=false}
+$('#wtp').onclick=e=>{const w=e.target.dataset.w;if(!w)return;ev('wtp',cur,w);document.querySelectorAll('#wtp button').forEach(b=>b.classList.toggle('on',b==e.target))};
+$('#sv').onclick=()=>{const m=$('#em').value.trim().toLowerCase(),ms=$('#fdm');
+if(m){if(!/^\S+@\S+\.\S+$/.test(m)){ms.textContent='Please enter a valid email or leave it empty.';return}
+if(!$('#cs').checked){ms.textContent='Please tick the consent box to join the waitlist.';return}wlAdd(m)}
+ms.textContent='';$('#fd').hidden=true};
+$('#cl').onclick=()=>{$('#fd').hidden=true};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-fd]');if(b)fd(b.dataset.fd)});
+
+const F=[["Full questionnaire",1,1],["Basic results with evidence levels",1,1],["Safety warnings",1,1],["Personal profile",1,1],["Demo shop catalogue",1,1],["Basic educational articles",1,1],["Advanced personalised insights",0,1],["Consultation booking without redoing the questionnaire (demo)",0,1],["Advanced dashboard and progress tracking",0,1],["Streaks and achievements",0,1],["Exclusive articles",0,1],["Personalised updates",0,1],["Priority access to professionals (demo)",0,1]];
+$('#fl').innerHTML=F.filter(f=>f[1]).map(f=>`<li>${f[0]}</li>`).join('');
+$('#pl').innerHTML='<li>Everything in Free</li>'+F.filter(f=>!f[1]).map(f=>`<li>${f[0]}</li>`).join('');
+$('#tb').innerHTML=F.map(f=>`<tr><td>${f[0]}</td><td>${f[1]?'✓':'—'}</td><td>✓</td></tr>`).join('');
+$('#mb').onclick=()=>{$('#menu').hidden=!$('#menu').hidden};$('#menu').onclick=()=>{$('#menu').hidden=true};
+
+const SG=[["Vegan runner, 28",[["Vitamin B12","10 µg daily or 2,000 µg weekly","A","Plant-based diets contain almost no B12."],["Algae omega-3","250–500 mg EPA+DHA daily","B","No fish in the diet."]],"Not needed: a multivitamin."],
+["Office worker, 42",[["Vitamin D3","800–1,000 IU daily","B","Little sun exposure."],["Magnesium","Up to 250 mg in the evening","C","Stress and poor sleep; mixed evidence."]],"Not needed: ‘energy’ blends."],
+["Lifter, 24",[["Creatine monohydrate","3–5 g daily","A","Resistance training and strength goals."],["Protein (food first)","20–30 g per meal","B","Hard to reach daily needs."]],"Not needed: fat burners."]];
+$('#sg').innerHTML=SG.map(p=>`<div class="card"><h3>${p[0]}</h3>${p[1].map(x=>`<div class="dose">${x[0]}<span class="tag">${x[2]}</span><br><span class="n">${x[1]}</span></div><p class="mu" style="margin:0 0 8px;font-size:14px">${x[3]}</p>`).join('')}<p class="n">${p[2]}</p></div>`).join('');
+$('#shopg').innerHTML=["Omega-3 (placeholder)","Vitamin D3 (placeholder)","Magnesium (placeholder)"].map(p=>`<div class="card"><h3>${p}</h3><p class="mu">Demo description and safety info.</p><p class="n">Price: placeholder</p><button class="btn2" data-fd="product:${p}">Add to cart</button></div>`).join('');
+$('#lg').innerHTML=[["Supplements 101","What they can and cannot do."],["Reading evidence grades","What A, B and C mean."],["Food first","Why diet comes before pills."],["When to see a doctor","Warning signs and contraindications."]].map(a=>`<div class="card"><h3>${a[0]}</h3><p class="mu">${a[1]} Placeholder article.</p></div>`).join('');
+
+const Q=[
+["Safety Screening","What is your age?",0,["18–25","26–35","36–50","51–65","Over 65"]],
+["Safety Screening","Do you have any diagnosed medical conditions?",1,["None","Autoimmune disease","Thyroid disorder","Diabetes or insulin resistance","Kidney disease","Liver disease","Cardiovascular disease","Other"]],
+["Safety Screening","Are you currently taking any medication?",1,["No","Thyroid medication","Antidepressants or sedatives","Antidiabetic medication","Anticoagulants","Blood pressure medication","Immunosuppressants","Other medication"]],
+["Safety Screening","Are you pregnant, breastfeeding or trying to conceive?",0,["Yes","No","Not applicable"]],
+["Safety Screening","Do you currently take any supplements or have any known allergies?",0,["Neither","I take supplements","I have known allergies","Both"]],
+["Lifestyle & Nutrition","What are your main health and wellness goals?",1,["Stress management","Better sleep","More energy","Muscle growth","Athletic performance","Weight management","General wellness"]],
+["Lifestyle & Nutrition","How often do you experience the following?",1,["Frequent stress or anxiety","Poor sleep","Persistent fatigue","Frequent food cravings","None of the above"]],
+["Lifestyle & Nutrition","How often do you consume oily fish (salmon, sardines, mackerel)?",0,["Never","Less than once a week","Once a week","Twice a week or more"]],
+["Lifestyle & Nutrition","How many portions of fruit and vegetables do you consume daily?",0,["0–1","2–3","4–5","More than 5"]],
+["Lifestyle & Nutrition","What type of diet do you follow?",0,["Balanced omnivorous diet","Vegetarian","Vegan","Low-calorie or restrictive diet","Other"]],
+["Lifestyle & Nutrition","How often are you exposed to sunlight?",0,["Rarely","Occasionally","Most days"]],
+["Physical Activity","How often do you exercise?",0,["Rarely or never","1–2 times per week","3–4 times per week","5 or more times per week"]],
+["Physical Activity","What type of exercise do you perform?",1,["Resistance training","Endurance training","High-intensity training","Light physical activity","None"]],
+["Physical Activity","Which of the following apply to you?",1,["I struggle to meet my daily protein needs","I want to improve strength and muscle mass","I exercise for prolonged periods and sweat heavily","None of the above"]],
+["Biomarkers","Have recent blood tests identified any nutritional deficiencies?",1,["Vitamin D","Vitamin B12","Iron or low ferritin","Other deficiency","No deficiencies","I have not had recent blood tests"]],
+["Biomarkers","Have you been diagnosed with any of the following conditions?",1,["Insulin resistance","Prediabetes","Type 2 diabetes","Polycystic ovary syndrome (PCOS)","High cholesterol or triglycerides","None of the above"]],
+["Biomarkers","Do you frequently experience any of the following?",1,["Cravings for sugary foods","Increased hunger shortly after meals","Fatigue after meals","Difficulty managing your weight","None of the above"]],
+["Biomarkers","Are you currently taking any medication?",1,["Metformin or other antidiabetic medication","Insulin","Anticoagulants","Immunosuppressants","Other medication","No medication"]],
+["Biomarkers","Do any of the following apply to you?",1,["Pregnancy","Breastfeeding","Trying to conceive","Liver disease","Kidney disease","History of hypoglycemia","None of the above"]]];
+const SEC=["Safety Screening","Lifestyle & Nutrition","Physical Activity","Biomarkers"];
+const EX=/^(None|No( |$)|Neither|I have not|Not applicable)/;
+let A=Q.map(()=>[]),i=-1,LAB={};
+function rq(){let h='';
+if(i<0)h=`<p class="eyebrow">Free assessment</p><h2>Let’s find what fits you.</h2><div class="card"><ul class="f"><li>4 short sections, about 5 minutes</li><li>Tap an answer to move on</li><li>Blood values are optional</li><li>Your answers never leave your browser</li></ul></div><button class="btn big" id="go">Begin</button>`;
+else if(i>=Q.length)h=`<div class="bar"><i style="width:100%"></i></div><p class="eyebrow">Optional · Lab values</p><h2 style="font-size:26px">Add your blood test values</h2><p class="mu">Skip this if you like. Values make the result more precise and stay in your browser.</p><label>Vitamin D (ng/mL)<input type="number" inputmode="decimal" id="ld"></label><label>Vitamin B12 (pg/mL)<input type="number" inputmode="decimal" id="lb"></label><label>Ferritin (ng/mL)<input type="number" inputmode="decimal" id="lf"></label><label>Test report file (optional)<input type="file" id="lu" accept=".pdf,image/*" style="display:block;margin:6px 0 4px"></label><p class="n" id="lm">The file stays on your device and is not read automatically. Please type the values above.</p><div class="nav"><button class="btn2" id="bk">Back</button><button class="btn" id="fin">See my results</button></div>`;
+else{const q=Q[i],m=Math.max(1,Math.ceil((Q.length-i)*.25));h=`<div class="bar"><i style="width:${(i+1)/(Q.length+1)*100}%"></i></div><p class="n">Section ${SEC.indexOf(q[0])+1} of 4 · about ${m} min left</p><p class="eyebrow">${q[0]}</p><h2 style="font-size:26px">${q[1]}</h2>${q[2]?'<p class="mu">Select all that apply.</p>':''}`;
+q[3].forEach((o,k)=>h+=`<button class="opt${A[i].includes(k)?' on':''}" data-k="${k}">${o}</button>`);
+h+=`<div class="nav"><button class="btn2" id="bk">Back</button>${q[2]?`<button class="btn" id="nx"${A[i].length?'':' disabled'}>Next</button>`:'<span></span>'}</div>`}
+$('#qbox').innerHTML=h}
+$('#qbox').onclick=e=>{const t=e.target,k=t.dataset.k;
+if(t.id=='go'){i=0;rq()}
+else if(t.id=='bk'){i=Math.max(-1,i-1);rq()}
+else if(t.id=='nx'){i++;rq();scrollTo(0,0)}
+else if(t.id=='fin'){LAB={d:parseFloat($('#ld').value),b:parseFloat($('#lb').value),f:parseFloat($('#lf').value)};res();location.hash='results'}
+else if(k!==undefined){const q=Q[i],a=A[i],n=+k;
+if(!q[2]){A[i]=[n];rq();setTimeout(()=>{i++;rq();scrollTo(0,0)},220)}
+else{if(EX.test(q[3][n]))A[i]=a.includes(n)?[]:[n];else{const b=a.filter(x=>!EX.test(q[3][x]));A[i]=b.includes(n)?b.filter(x=>x!=n):b.concat(n)}rq()}}};
+$('#qbox').addEventListener('change',e=>{if(e.target.id=='lu')$('#lm').textContent=e.target.files[0]?'Selected: '+e.target.files[0].name+'. It stays on your device and is not read. Please type the values above.':''});
+
+const P={omega3:["Omega-3 (EPA+DHA)","250–500 mg EPA+DHA daily, with a meal","B","Your oily-fish intake is low. EFSA suggests about 250 mg a day for adults.","EFSA"],
+vitd:["Vitamin D3","800–1,000 IU daily (stay under 4,000 IU)","B","Little sun can lower vitamin D, especially in winter.","NIH ODS"],
+b12:["Vitamin B12","10 µg daily or 2,000 µg weekly","A","Plant-based diets provide little B12.","NIH ODS"],
+creatine:["Creatine monohydrate","3–5 g daily","A","Strong evidence for strength gains alongside resistance training.","ISSN"],
+protein:["Protein (food first)","20–30 g per meal; about 1.4–2.0 g/kg a day if training","B","You find protein hard to reach. Start with meals, powder is optional.","ISSN"],
+mg:["Magnesium","Up to 250 mg elemental, in the evening","C","Evidence for stress and sleep is mixed. Try sleep habits first.","Cochrane"],
+veg:["More fruit and vegetables","5 portions (about 400 g) a day","A","Diet beats most supplements for general health.","WHO"]};
+const H=(n,s)=>A[n].map(k=>Q[n][3][k]).some(x=>x.includes(s));
+function res(){const W=[],N=[];let K=[];
+if(!H(1,"None"))W.push("You reported a medical condition: discuss any supplement with your doctor first.");
+if(!A[2].map(k=>Q[2][3][k]).includes("No"))W.push("You take medication: supplements can interact. Check with a doctor or pharmacist.");
+if(A[3].map(k=>Q[3][3][k])[0]=="Yes"||H(18,"Pregnancy")||H(18,"Breastfeeding")||H(18,"Trying"))W.push("Pregnancy, breastfeeding or conception planning: consult your physician before any supplement.");
+if(H(18,"Liver")||H(18,"Kidney")||H(18,"hypoglycemia"))W.push("Liver, kidney or hypoglycemia history: get professional advice first.");
+if(!H(15,"None")||!H(17,"No medication"))W.push("Blood-sugar conditions or medication: seek professional advice.");
+if(H(4,"allerg")||H(4,"Both"))W.push("Check ingredient lists carefully because of your allergies.");
+if(H(14,"Iron")||H(14,"Vitamin")||H(14,"Other def"))W.push("You reported a deficiency: manage it with a healthcare professional.");
+if(H(7,"Never")||H(7,"Less than"))K.push("omega3");
+if(H(10,"Rarely")||H(14,"Vitamin D"))K.push("vitd");
+if(H(9,"Vegan")||H(9,"Vegetarian")||H(14,"B12"))K.push("b12");
+if(H(12,"Resistance")||H(13,"strength"))K.push("creatine");
+if(H(13,"protein"))K.push("protein");
+if(H(6,"stress")||H(6,"Poor sleep")||H(5,"Stress")||H(5,"sleep"))K.push("mg");
+if(H(8,"0–1"))K.push("veg");
+const drop=k=>{K=K.filter(x=>x!=k)},L=LAB;
+if(L.d>=0){drop("vitd");L.d<20?W.push(`Vitamin D ${L.d} ng/mL is on the low side: ask a doctor about a dose, don’t self-treat.`):N.push(`Vitamin D: your level (${L.d} ng/mL) looks adequate.`)}
+if(L.b>=0){drop("b12");L.b<300?W.push(`Vitamin B12 ${L.b} pg/mL is low or borderline: see a doctor for advice.`):N.push(`Vitamin B12: your level (${L.b} pg/mL) looks adequate.`)}
+if(L.f>=0){L.f<30?W.push(`Ferritin ${L.f} ng/mL is low: don’t start iron without medical advice.`):L.f>300?W.push(`Ferritin ${L.f} ng/mL is high: avoid iron and see a doctor.`):N.push(`Iron: your ferritin (${L.f} ng/mL) looks fine.`)}
+if(H(7,"Twice"))N.push("Omega-3: you already eat enough oily fish.");
+if(H(10,"Most days")&&!(L.d>=0))N.push("Vitamin D: regular sun makes extra unlikely to be needed.");
+if(H(8,"More than 5"))N.push("A general multivitamin: your diet looks rich already.");
+const d=new Date().toLocaleDateString('en-GB');
+try{localStorage.setItem('sm',JSON.stringify({d,w:W.length,k:K.map(x=>P[x][0]+' ('+P[x][2]+')')}))}catch(e){}
+$('#v-results').innerHTML=`<p class="eyebrow">Your results · ${d}</p><h2>Your sample plan</h2><p class="mu">Educational examples, not medical advice. Each item shows why you see it.</p>
+${W.length?`<div class="warn"><b>⚠ Safety first</b><ul>${W.map(w=>`<li>${w}</li>`).join('')}</ul><p style="margin:10px 0 0">Doses below are general examples. Check with a professional before starting. Reference ranges vary by lab.</p></div>`:'<div class="card"><b>No specific safety flags found.</b> Still check with a professional if unsure.</div>'}
+${K.length?K.map(k=>{const p=P[k];return`<div class="card"><h3>${p[0]}<span class="tag">${p[2]}</span></h3><div class="dose">${p[1]}</div><p class="mu"><b>Why you see this:</b> ${p[3]}</p><p class="n">Source: ${p[4]} · Evidence grade ${p[2]}</p><button class="btn2" data-fd="supp:${p[0]}">Add to my plan</button></div>`}).join(''):'<div class="card"><p class="mu">Nothing specific stands out. A balanced diet is likely enough.</p></div>'}
+${N.length?`<div class="card"><h3>What you likely don’t need</h3><ul>${N.map(n=>`<li>${n}</li>`).join('')}</ul></div>`:''}
+${!L.d&&!L.b&&!L.f&&H(14,"not had")?'<div class="card"><h3>Test suggestions</h3><p class="mu">No recent blood tests: vitamin D, B12 and ferritin are worth discussing with a professional.</p></div>':''}
+<div class="grid g2"><div class="card pre"><h3>Premium · €3.99/month</h3><p class="mu">Progress tracking, updates and deeper insights.</p><button class="btn" data-fd="premium">Upgrade to Premium</button></div><div class="card"><h3>Expert consultation · from €19</h3><p class="mu">One-time, no subscription.</p><button class="btn" data-fd="quick">Book Quick Check</button></div></div>
+<button class="btn2" id="rt">Retake questionnaire</button>`;
+$('#rt').onclick=()=>{A=Q.map(()=>[]);i=-1;LAB={};location.hash='assessment'}}
+
+function prof(){let r=null;try{r=JSON.parse(localStorage.getItem('sm'))}catch(e){}
+$('#v-profile').innerHTML=`<p class="eyebrow">Free · personal profile</p><h2>My profile</h2>${r?`<div class="card"><h3>Previous result · ${r.d}</h3><p class="mu">${r.k.length?r.k.join(', '):'No specific insights'}</p><p class="n">${r.w} safety warning(s) · saved only on this device</p></div>`:'<div class="card"><p class="mu">No results yet.</p><a class="btn" href="#assessment">Get Started for Free</a></div>'}<h3 style="margin-top:24px">Premium dashboard preview</h3><div class="card"><p class="mu">Progress tracking, streaks and achievements.</p><button class="btn2" data-fd="premium">Unlock with Premium</button></div>`}
+function adm(){let a=[];try{a=JSON.parse(localStorage.getItem('smev')||'[]')}catch(e){}const wl=wlGet();
+const c={},w={};a.forEach(e=>{if(e.type=='click')c[e.item]=(c[e.item]||0)+1;if(e.type=='wtp'){w[e.item]=w[e.item]||{yes:0,maybe:0,no:0};w[e.item][e.x]++}});
+const q=v=>'"'+String(v).replace(/"/g,'""')+'"',esc=v=>String(v).replace(/[&<>"]/g,k=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[k]));
+const csv='CLICK DATA (anonymous)\ntime,session,type,item,value\n'+a.map(e=>[e.t,e.s,e.type,e.item,e.x].map(q).join(',')).join('\n')+'\n\nWAITLIST (not linked to click data)\ntime,email\n'+wl.map(x=>[x.t,x.email].map(q).join(',')).join('\n');
+$('#v-admin').innerHTML=`<p class="eyebrow">Fake door results</p><h2>Admin</h2><p class="mu">${EP?'Events are also sent to your collection URL. Deleting here removes only the copy in this browser.':'No collection URL set: showing only data recorded in this browser. Set EP in the code to collect from all visitors.'}</p>
+<div class="card"><h3>Clicks per item</h3>${Object.keys(c).length?'<table>'+Object.keys(c).map(k=>`<tr><td>${esc(k)}</td><td>${c[k]} clicks</td><td>${w[k]?`Yes ${w[k].yes} · Maybe ${w[k].maybe} · No ${w[k].no}`:'—'}</td></tr>`).join('')+'</table>':'<p class="mu">No events yet.</p>'}<p class="n">Anonymous. No emails are linked here.</p></div>
+<div class="card"><h3>Waitlist (${wl.length})</h3>${wl.length?wl.map(x=>`<div class="row" style="justify-content:space-between;align-items:center;margin:0 0 10px"><span>${esc(x.email)}<br><span class="n">${x.t.slice(0,10)}</span></span><button class="btn2" data-del="${x.id}">Delete</button></div>`).join(''):'<p class="mu">No emails yet.</p>'}<p class="n">Stored separately from click data and not linked to any browser ID.</p></div>
+<div class="card"><h3>Export CSV</h3><textarea id="csv" rows="7" style="width:100%;background:var(--bg);color:var(--tx);border:1px solid var(--ln);border-radius:12px;padding:10px" readonly></textarea><p class="n">${a.length} click events · ${wl.length} emails</p><button class="btn2" id="cc">Clear click events</button></div>`;
+$('#csv').value=csv;$('#cc').onclick=()=>{try{localStorage.removeItem('smev')}catch(e){}adm()};
+$('#v-admin').onclick=e=>{const d=e.target.dataset.del;if(d){try{localStorage.setItem('smwl',JSON.stringify(wlGet().filter(x=>x.id!=d)))}catch(_){}adm()}}}
+const V=['home','assessment','results','profile','shop','learn','admin'],S=['plans','faq','how','samples','trust'];
+function go(){let h=location.hash.slice(1)||'home',s=S.includes(h);if(s)h='home';if(!V.includes(h))h='home';
+if(h=='results'&&!$('#v-results').innerHTML)h='assessment';
+V.forEach(v=>$('#v-'+v).hidden=v!=h);
+if(h=='assessment')rq();if(h=='profile')prof();if(h=='admin')adm();
+if(s)setTimeout(()=>$('#'+location.hash.slice(1)).scrollIntoView(),30);else scrollTo(0,0)}
+addEventListener('hashchange',go);go();
+</script></body></html>
